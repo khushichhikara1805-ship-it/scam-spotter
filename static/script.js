@@ -9,13 +9,44 @@ const ICONS = {
   urgent_language: "⏰", contains_link: "🔗", suspicious_link: "⚠️",
   sensitive_request: "🔑", payment_request: "💸", prize_claim: "🎁",
   fake_job: "💼", threat_impersonation: "🚨", combination: "🔥",
+  brand_offer: "🏷️", money_lure: "📈", fee_or_penalty: "🧾", account_problem: "🔒",
+  good_news: "🎉", contact_request: "📞", info_request: "🪪", personal_plea: "🆘", action_floor: "🛑",
 };
-const COLORS = { "Safe": "#13b981", "Suspicious": "#ff9f1c", "High Risk": "#ef3b5c" };
+const COLORS = { "Low Risk": "#13b981", "Suspicious": "#ff9f1c", "High Risk": "#ef3b5c" };
 const VERDICTS = {
-  "Safe": "No common scam signs found.",
+  "Low Risk": "No common scam signs found, but stay careful.",
   "Suspicious": "Some warning signs found. Be careful and verify first.",
   "High Risk": "Many scam signs found. Do not click or reply!",
 };
+
+const reportBtn = document.getElementById("reportbtn");
+const reportMsg = document.getElementById("reportmsg");
+const reportBar = document.getElementById("reportbar");
+let lastMessage = "";
+
+// "Report this scam" button: saves the checked message in the reports table
+reportBtn.addEventListener("click", async () => {
+  reportBtn.disabled = true;
+  try {
+    const res = await fetch("/api/report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message: lastMessage }),
+    });
+    reportMsg.textContent = res.ok ? "\u2705 Reported. Thank you for helping others!" : "Could not report this message.";
+  } catch (err) {
+    reportMsg.textContent = "Could not reach the server.";
+    reportBtn.disabled = false;
+  }
+});
+
+document.getElementById("clear").addEventListener("click", () => {
+  msgBox.value = "";
+  errorBox.textContent = "";
+  resultBox.classList.add("hidden");
+  document.getElementById("example").value = "";
+  msgBox.focus();
+});
 
 document.getElementById("example").addEventListener("change", (e) => { msgBox.value = e.target.value; });
 
@@ -68,11 +99,17 @@ btn.addEventListener("click", async () => {
     level.className = "badge " + data.level.replace(" ", "").toLowerCase();
     document.getElementById("verdict-text").textContent = VERDICTS[data.level];
     document.getElementById("score").textContent = data.score;
+    document.getElementById("lang").textContent = "Language: " + data.language;
+    document.getElementById("caution").classList.toggle("hidden", data.level !== "Low Risk");
     resultBox.style.setProperty("--c", COLORS[data.level]);
     resultBox.style.setProperty("--pct", data.score);
 
     fillReasons(data.indicators);
     fillSimple("tips", data.tips);
+    lastMessage = msgBox.value;
+    reportMsg.textContent = "";
+    reportBtn.disabled = false;
+    reportBar.style.display = data.level === "Low Risk" ? "none" : "flex";   // only offer reporting for risky messages
     resultBox.classList.remove("hidden");
     resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (err) {

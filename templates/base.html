@@ -15,6 +15,8 @@
       <nav>
         <a href="{{ url_for('home') }}" class="{{ 'active' if request.endpoint == 'home' }}">Check</a>
         <a href="{{ url_for('history') }}" class="{{ 'active' if request.endpoint == 'history' }}">History</a>
+        <a href="{{ url_for('stats') }}" class="{{ 'active' if request.endpoint == 'stats' }}">Statistics</a>
+        <a href="{{ url_for('report') }}" class="{{ 'active' if request.endpoint == 'report' }}">Report</a>
         <a href="{{ url_for('tips') }}" class="{{ 'active' if request.endpoint == 'tips' }}">Safety Tips</a>
       </nav>
     </div>

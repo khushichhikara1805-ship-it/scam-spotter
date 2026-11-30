@@ -3,39 +3,47 @@
 <section class="hero">
   <h1>Is this message a <em>scam?</em></h1>
   <p>Paste any SMS, WhatsApp or email text and spot the warning signs before you click, pay or share.</p>
-  <div class="pills"><span>&#9889; Instant check</span><span>&#128274; Nothing leaves your computer</span><span>&#128161; Safety tips</span></div>
+  <div class="pills"><span>&#9889; Instant check</span><span>&#128274; Nothing leaves your computer</span><span>&#127470;&#127475; English, Hindi &amp; Hinglish</span><span>&#128161; Safety tips</span></div>
 </section>
 {% endblock %}
 {% block mainclass %}pull{% endblock %}
 {% block content %}
 <div class="card accent">
-  <label for="example">&#10024; Try an example</label>
+  <label for="message" class="big">&#9997;&#65039; Type or paste your message here</label>
+  <textarea id="message" rows="7" maxlength="5000" placeholder="Click here, then type or paste the SMS, WhatsApp or email text you want to check..."></textarea>
+  <div class="btnrow">
+    <button id="check">&#128269; Check Message</button>
+    <button type="button" class="ghost2" id="clear">&#10006; Clear</button>
+  </div>
+  <p id="error" class="error" role="alert"></p>
+
+  <label for="example">&#10024; Or try an example</label>
   <select id="example">
     <option value="">-- choose an example --</option>
     {% for e in examples %}<option value="{{ e }}">{{ e[:60] }}{% if e|length > 60 %}...{% endif %}</option>{% endfor %}
   </select>
-
-  <label for="message">&#128172; Message</label>
-  <textarea id="message" rows="6" maxlength="5000" placeholder="Paste the SMS, WhatsApp or email text here..."></textarea>
-  <button id="check">&#128269; Check Message</button>
-  <p id="error" class="error" role="alert"></p>
 </div>
 
 <div id="result" class="card result hidden" aria-live="polite">
   <div class="top">
-    <div class="verdict"><div class="badge" id="level"></div><p id="verdict-text"></p></div>
+    <div class="verdict"><div class="badge" id="level"></div><p id="verdict-text"></p><span class="lang" id="lang"></span></div>
     <div class="meter" id="meter"><div><span><strong id="score">0</strong><br><small>/100 risk</small></span></div></div>
   </div>
+  <p class="caution hidden" id="caution">&#9888;&#65039; <b>Low risk does not mean safe.</b> No checker can be 100% sure. Check who sent the message before you click a link, pay money or share any code.</p>
   <h3>&#128681; Why?</h3>
   <ul id="reasons" class="chips"></ul>
   <h3>&#9989; What you should do</h3>
   <ul id="tips" class="tipbox"></ul>
+  <div class="reportbar" id="reportbar">
+    <button type="button" class="ghost" id="reportbtn">&#128226; Report this scam</button>
+    <span id="reportmsg"></span>
+  </div>
   <p class="disclaimer">This is a warning to review, not a guarantee that the message is (or is not) fraudulent.</p>
 </div>
 
 <div class="steps">
   <div class="step s1"><b>1</b>Paste the message you received</div>
-  <div class="step s2"><b>2</b>We scan it for 8 types of scam signs</div>
+  <div class="step s2"><b>2</b>We scan it for scam signs in English, Hindi and Hinglish</div>
   <div class="step s3"><b>3</b>Get a risk score and safety advice</div>
 </div>
 {% endblock %}
